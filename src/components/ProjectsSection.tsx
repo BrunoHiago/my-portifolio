@@ -263,7 +263,7 @@ export function ProjectsSection({ lang }: ProjectsProps) {
               {/* Actions with PDF View and Close button */}
               <div className="mt-8 flex gap-3">
                 <a
-                  href="/api/files?file=certificados/registro_software_agritrack.pdf"
+                  href="/certificados/registro_software_agritrack.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
