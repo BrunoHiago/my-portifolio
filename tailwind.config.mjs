@@ -1,28 +1,28 @@
 /** @type {import('tailwindcss').Config} */
+const themed = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config = {
-  content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/**/*.{js,ts,jsx,tsx,mdx}"
-  ],
+  darkMode: "class",
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-outfit)", "system-ui", "sans-serif"]
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        brand: {
-          500: "#F59E0B", // Amber 500
-          600: "#D97706", // Amber 600
-          mint: "#10B981"  // Emerald/Mint 500
-        }
-      }
-    }
+        paper: themed("paper"),
+        surface: themed("surface"),
+        ink: themed("ink"),
+        muted: themed("muted"),
+        line: themed("line"),
+        accent: themed("accent"),
+        code: themed("code"),
+        "code-fg": themed("code-fg"),
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
 
 export default config;
-
-

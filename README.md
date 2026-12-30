@@ -1,12 +1,15 @@
 # Portfólio — Bruno Hiago Xavier
 
-Portfólio profissional de um desenvolvedor Full Stack & Mobile, com foco em Kotlin, NestJS, React/Next.js, fintech e agritech.
+Portfólio de Bruno Hiago Xavier, desenvolvedor full stack em fintech. O destaque é o InvestTrack, controle de investimentos em Go e Next.js.
 
 ## Tecnologias
 
 - Next.js, React, TypeScript e Tailwind CSS
-- Framer Motion para animações
 - MinIO para disponibilização temporária do certificado público
+
+## Conteúdo
+
+Todos os textos, em português e inglês, ficam em `src/content.ts`. Os componentes só exibem o que está lá.
 
 ## Desenvolvimento
 
