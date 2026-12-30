@@ -9,7 +9,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "15.5.28",
+    "next": "16.5.3",
     "react": "^19.1.2",
     "react-dom": "^19.1.2"
   },
