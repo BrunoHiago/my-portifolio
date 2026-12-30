@@ -20,7 +20,7 @@ export default function Page() {
 
   return (
     <>
-      <Navbar lang={lang} setLang={setLang} nav={c.nav} />
+      <Navbar lang={lang} setLang={setLang} nav={c.nav} themeLabels={c.theme} />
       <main>
         <Hero hero={c.hero} />
         <InvestTrackCase c={c.case} />

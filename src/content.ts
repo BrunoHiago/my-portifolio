@@ -7,6 +7,7 @@ export const links = {
 };
 
 const pt = {
+  theme: { light: "Usar tema claro", dark: "Usar tema escuro" },
   nav: {
     investtrack: "InvestTrack",
     experience: "Experiência",
@@ -144,6 +145,7 @@ const pt = {
 export type Content = typeof pt;
 
 const en: Content = {
+  theme: { light: "Use light theme", dark: "Use dark theme" },
   nav: {
     investtrack: "InvestTrack",
     experience: "Experience",

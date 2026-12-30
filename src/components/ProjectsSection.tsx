@@ -7,7 +7,7 @@ export function ProjectsSection({ p }: { p: Content["projects"] }) {
       <SectionLabel index="03">{p.label}</SectionLabel>
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {p.items.map((project) => (
-          <li key={project.title} className="flex flex-col overflow-hidden rounded-md border border-line bg-white">
+          <li key={project.title} className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
             <img src={project.image} alt="" className="h-36 w-full border-b border-line object-cover" />
             <div className="flex flex-1 flex-col p-5">
               <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{project.kind}</p>

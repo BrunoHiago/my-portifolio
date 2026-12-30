@@ -3,7 +3,7 @@ import { SectionLabel } from "./SectionLabel";
 
 function Box({ title, detail, emphasis = false }: { title: string; detail: string; emphasis?: boolean }) {
   return (
-    <div className={`rounded-md border px-4 py-3 ${emphasis ? "border-ink bg-ink text-paper" : "border-line bg-white"}`}>
+    <div className={`rounded-md border px-4 py-3 ${emphasis ? "border-ink bg-ink text-paper" : "border-line bg-surface"}`}>
       <p className="text-sm font-semibold">{title}</p>
       <p className={`mt-0.5 font-mono text-[11px] ${emphasis ? "text-paper/70" : "text-muted"}`}>{detail}</p>
     </div>
@@ -22,7 +22,7 @@ function Arrow() {
 export function InvestTrackCase({ c }: { c: Content["case"] }) {
   const a = c.architecture;
   return (
-    <section id="investtrack" className="border-y border-line bg-white/60">
+    <section id="investtrack" className="border-y border-line bg-surface/60">
       <div className="mx-auto max-w-5xl px-6 py-20">
         <SectionLabel index="01">{c.label}</SectionLabel>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink md:text-5xl">InvestTrack</h2>
@@ -85,7 +85,7 @@ export function InvestTrackCase({ c }: { c: Content["case"] }) {
         <div className="mt-16 grid gap-10 md:grid-cols-5">
           <div className="min-w-0 md:col-span-3">
             <h3 className="text-sm font-semibold text-ink">{c.codeTitle}</h3>
-            <pre className="mt-4 overflow-x-auto rounded-md bg-ink p-5 font-mono text-[12px] leading-relaxed text-paper/90">
+            <pre className="mt-4 overflow-x-auto rounded-md bg-code p-5 font-mono text-[12px] leading-relaxed text-code-fg">
               <code>{accrualExcerpt}</code>
             </pre>
             <p className="mt-2 text-xs text-muted">{c.codeCaption}</p>

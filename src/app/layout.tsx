@@ -35,9 +35,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Runs before first paint so a dark-mode visitor never sees a light flash.
+const themeScript = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className="h-full scroll-smooth">
+    <html lang="pt-BR" className="h-full scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${inter.variable} ${mono.variable} min-h-full font-sans`}>
         {children}
       </body>
