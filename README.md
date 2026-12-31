@@ -33,3 +33,7 @@ Configure `NEXT_PUBLIC_SITE_URL` com o domínio de produção e as variáveis `M
 ## Publicação
 
 URL de produção: [brunoxavier.dev.br](https://brunoxavier.dev.br).
+
+## Cabeçalhos de segurança
+
+O nginx da imagem manda CSP, HSTS (`max-age` de 2 anos, sem `includeSubDomains`, para não valer para os outros apps do domínio) e os demais cabeçalhos de `deploy/`. O CSP lista os scripts inline do build pelo hash (`scripts/csp.mjs`, gerado no `docker build`), sem `'unsafe-inline'`. As páginas antigas de `public/legacy` e `public/projects`, que não têm mais link, carregam scripts de terceiros e por isso rodam em `sandbox`, sem acesso à origem do site. O job `Security headers` da CI confere tudo isso na imagem.
