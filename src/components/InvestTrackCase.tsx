@@ -27,6 +27,17 @@ export function InvestTrackCase({ c }: { c: Content["case"] }) {
         <SectionLabel index="01">{c.label}</SectionLabel>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink md:text-5xl">InvestTrack</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">{c.summary}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href={links.investtrackDemo}
+            target="_blank"
+            rel="noopener"
+            className="rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:bg-accent"
+          >
+            {c.demoCta} ↗
+          </a>
+          <p className="max-w-md text-xs leading-snug text-muted">{c.demoNote}</p>
+        </div>
 
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
           {c.facts.map((fact) => (

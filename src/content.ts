@@ -4,6 +4,7 @@ export const links = {
   email: "brunohiagoxavier@outlook.com",
   github: "https://github.com/BrunoHiago",
   linkedin: "https://www.linkedin.com/in/bruno-hiago",
+  investtrackDemo: "https://investtrack.brunoxavier.dev.br",
 };
 
 const pt = {
@@ -18,6 +19,7 @@ const pt = {
     eyebrow: "Desenvolvedor full stack · Uberaba, MG",
     lead: "Trabalho com crédito e meios de pagamento na Grão Direto, mantendo um app de cartão de crédito e integrações com FIDCs. Fora do trabalho, construo o InvestTrack: um controle de investimentos em Go e Next.js que calcula quanto cada ativo vale hoje, com dados do Banco Central.",
     cta: "Ver o InvestTrack",
+    demo: "Demo ao vivo",
     stackLabel: "Uso no dia a dia",
   },
   case: {
@@ -73,7 +75,9 @@ const pt = {
     codeTitle: "Um trecho real",
     codeCaption: "CDI e SELIC: cada dia útil multiplica o fator pela taxa do dia vezes o percentual contratado.",
     stackTitle: "Stack",
-    private: "Os repositórios são privados. Se quiser ver o código ou uma demonstração, me chame.",
+    demoCta: "Abrir a demo",
+    demoNote: "Carteira de exemplo calculada pela API real, com taxas do Banco Central. Sem login e somente leitura.",
+    private: "O código é privado. Se quiser ver os repositórios, me chame.",
     privateCta: "Pedir acesso",
   },
   experience: {
@@ -156,6 +160,7 @@ const en: Content = {
     eyebrow: "Full stack developer · Uberaba, Brazil",
     lead: "I work on credit and payments at Grão Direto, maintaining a credit card app and integrations with FIDCs (receivables funds). Outside work I'm building InvestTrack: an investment tracker in Go and Next.js that works out what each asset is worth today, using Brazilian Central Bank data.",
     cta: "See InvestTrack",
+    demo: "Live demo",
     stackLabel: "What I use day to day",
   },
   case: {
@@ -211,7 +216,9 @@ const en: Content = {
     codeTitle: "A real excerpt",
     codeCaption: "CDI and SELIC: each business day multiplies the factor by that day's rate times the contracted percentage.",
     stackTitle: "Stack",
-    private: "The repositories are private. If you'd like to see the code or a demo, get in touch.",
+    demoCta: "Open the demo",
+    demoNote: "A sample portfolio computed by the real API with Brazilian Central Bank rates. No login, read-only.",
+    private: "The code is private. If you'd like to see the repositories, get in touch.",
     privateCta: "Ask for access",
   },
   experience: {
