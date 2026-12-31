@@ -32,6 +32,33 @@ jobs:
       - name: Certificate PDF is part of the static site
         run: test -s out/certificados/registro_software_agritrack.pdf
 
+  headers:
+    name: Security headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -t portfolio:ci .
+      - name: Every path sends its headers
+        run: |
+          docker run -d --name portfolio --read-only --tmpfs /tmp --cap-drop ALL -p 8080:8080 portfolio:ci
+          sleep 2
+          header() { curl -sI "http://localhost:8080$1" | tr -d '\r' | grep -i "^$2:" || true; }
+          chunk=$(docker exec portfolio sh -c 'ls /usr/share/nginx/html/_next/static/chunks/*.js | head -1' | sed 's#/usr/share/nginx/html##')
+          for path in / /404-check "$chunk"; do
+            csp=$(header "$path" content-security-policy)
+            if ! grep -q "script-src 'self' 'sha256-" <<< "$csp"; then echo "::error::$path has no hash-based CSP"; exit 1; fi
+            if grep -o "script-src[^;]*" <<< "$csp" | grep -q "unsafe-inline"; then echo "::error::$path allows inline scripts"; exit 1; fi
+          done
+          for path in / /legacy/ /certificados/registro_software_agritrack.pdf "$chunk"; do
+            if [ -z "$(header "$path" strict-transport-security)" ]; then echo "::error::$path has no HSTS"; exit 1; fi
+            if [ -z "$(header "$path" x-frame-options)" ]; then echo "::error::$path has no X-Frame-Options"; exit 1; fi
+          done
+          if ! header /legacy/ content-security-policy | grep -q "sandbox"; then echo "::error::legacy pages are not sandboxed"; exit 1; fi
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
@@ -49,7 +76,7 @@ jobs:
   publish:
     name: Publish image to GHCR
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: [build, audit]
+    needs: [build, headers, audit]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
