@@ -17,6 +17,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
             >
               {hero.cta} ↓
             </a>
+            <a href={links.investtrackDemo} target="_blank" rel="noopener" className="link">{hero.demo}</a>
             <a href={links.github} target="_blank" rel="noreferrer" className="link">GitHub</a>
             <a href={links.linkedin} target="_blank" rel="noreferrer" className="link">LinkedIn</a>
             <a href={`mailto:${links.email}`} className="link">{links.email}</a>
