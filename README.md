@@ -1,6 +1,6 @@
 # Portfólio — Bruno Hiago Xavier
 
-Portfólio de Bruno Hiago Xavier, desenvolvedor full stack em fintech. O destaque é o InvestTrack, controle de investimentos em Go e Next.js, com [demo ao vivo](https://investtrack.brunoxavier.dev.br).
+Portfólio de Bruno Hiago Xavier, desenvolvedor full stack em fintech. O destaque é o InvestTrack, controle de investimentos em Go e Next.js, com [demo ao vivo](https://demo-investtrack.brunoxavier.dev.br).
 
 ## Tecnologias
 

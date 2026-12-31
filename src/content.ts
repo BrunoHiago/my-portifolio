@@ -4,7 +4,7 @@ export const links = {
   email: "brunohiagoxavier@outlook.com",
   github: "https://github.com/BrunoHiago",
   linkedin: "https://www.linkedin.com/in/bruno-hiago",
-  investtrackDemo: "https://investtrack.brunoxavier.dev.br",
+  investtrackDemo: "https://demo-investtrack.brunoxavier.dev.br",
 };
 
 const pt = {
